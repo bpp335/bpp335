@@ -94,6 +94,14 @@ alter table public.admins enable row level security;
 drop policy if exists "self read" on public.admins;
 create policy "self read" on public.admins for select to authenticated using (user_id = auth.uid());
 
+-- ---------- สิทธิ์ระดับตาราง (Supabase โปรเจกต์ใหม่ไม่ให้อัตโนมัติ) — RLS ด้านบนยังคุมว่าใครอ่าน/เขียนแถวไหนได้ ----------
+grant usage on schema public to anon, authenticated;
+grant select on public.news, public.albums, public.photos, public.commanders, public.leaders, public.documents to anon, authenticated;
+grant insert, update, delete on public.news, public.albums, public.photos, public.commanders, public.leaders, public.documents to authenticated;
+grant select on public.admins to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- ---------- Storage: bucket "media" (อ่านได้สาธารณะ อัปโหลด/ลบเฉพาะแอดมิน) ----------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('media', 'media', true, 20971520,
