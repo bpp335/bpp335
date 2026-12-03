@@ -31,7 +31,11 @@ async function shrink(file, max = 1800) {
     const c = document.createElement("canvas");
     c.width = Math.round(bmp.width * s);
     c.height = Math.round(bmp.height * s);
-    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const ctx = c.getContext("2d");
+    // JPG ไม่มีความโปร่งใส — เติมพื้นขาวก่อน ไม่งั้นส่วนโปร่งใสของ PNG จะกลายเป็นสีดำ
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
     const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85));
     return new File([blob], "img.jpg", { type: "image/jpeg" });
   } catch {
