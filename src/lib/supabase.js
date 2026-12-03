@@ -1,8 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 import { SITE } from "../config.js";
 
-const URL_ = import.meta.env.VITE_SUPABASE_URL;
-const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+// ตัดช่องว่าง, path ต่อท้าย (เช่น /rest/v1/) และ / ท้าย URL ออก — ใช้แค่ https://xxx.supabase.co
+const URL_ = (import.meta.env.VITE_SUPABASE_URL || "").trim().replace(/^(https?:\/\/[^/]+).*$/, "$1");
+const KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY || "").trim();
 
 // null เมื่อยังไม่ได้ตั้งค่า — หน้าเว็บจะแสดงคำเตือนแทนการพัง
 export const sb = URL_ && KEY ? createClient(URL_, KEY) : null;
